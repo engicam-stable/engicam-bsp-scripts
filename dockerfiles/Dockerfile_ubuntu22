@@ -28,6 +28,21 @@ RUN update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
 
 # Create a non-root user that will perform the actual build
 RUN apt-get install -y sudo
+# Downgrade tar to 1.33 to fix the Yocto pseudo syscall bug
+#RUN wget https://ftpmirror.gnu.org/tar/tar-1.33.tar.gz && \
+#    tar -xzf tar-1.33.tar.gz && \
+#    cd tar-1.33 && \
+#    FORCE_UNSAFE_CONFIGURE=1 ./configure --prefix=/usr && \
+#    make && \
+#    make install && \
+#    cd .. && rm -rf tar-1.33 tar-1.33.tar.gz
+RUN wget --inet4-only https://mirrors.kernel.org/gnu/tar/tar-1.33.tar.gz && \
+    tar -xzf tar-1.33.tar.gz && \
+    cd tar-1.33 && \
+    FORCE_UNSAFE_CONFIGURE=1 ./configure --prefix=/usr && \
+    make && \
+    make install && \
+    cd .. && rm -rf tar-1.33 tar-1.33.tar.gz
 RUN groupadd -g $groupid $username \
  && useradd -m -u $userid -g $groupid $username \
  && echo $username >/root/username
