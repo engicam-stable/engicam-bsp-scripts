@@ -25,6 +25,7 @@ def fill_dictionary():
 	distro_dic['nxp']['langdale']="https://github.com/engicam-stable/engicam-bsp-release.git -b langdale-nxp -m engicam-bsp-release.xml"
 	distro_dic['nxp']['mickledore']="https://github.com/engicam-stable/engicam-bsp-release.git -b mickledore-nxp -m engicam-bsp-release.xml"
 	distro_dic['nxp']['scarthgap']="https://github.com/engicam-stable/engicam-bsp-release.git -b scarthgap-nxp -m engicam-bsp-release.xml"
+	distro_dic['nxp']['walnascar']="https://github.com/engicam-stable/engicam-bsp-release.git -b walnascar-nxp -m engicam-bsp-release.xml"
 	distro_dic['st']['mickledore']="https://github.com/engicam-stable/engicam-bsp-release.git -b mickledore_v24.06-st -m engicam-bsp-release.xml"
 	distro_dic['st']['kirkstone']="https://github.com/engicam-stable/engicam-bsp-release.git -b kirkstone_22.11-st -m engicam-bsp-release.xml"
 	distro_dic['st']['scarthgap']="https://github.com/engicam-stable/engicam-bsp-release.git -b scarthgap_v24.12-st -m engicam-bsp-release.xml"
@@ -43,6 +44,7 @@ def fill_dictionary():
 	docker_dic['nxp']['langdale']="ubuntu20"
 	docker_dic['nxp']['mickledore']="ubuntu20"
 	docker_dic['nxp']['scarthgap']="ubuntu22"
+	docker_dic['nxp']['walnascar']="ubuntu22"
 	docker_dic['st']['mickledore']="ubuntu20"
 	docker_dic['st']['kirkstone']="ubuntu18"
 	docker_dic['st']['scarthgap']="ubuntu22"
@@ -115,7 +117,9 @@ def clone_sources(mvendor,yversion):
 
 		os.system("sudo docker build --no-cache --build-arg userid=$(id -u) --build-arg groupid=$(id -g) --build-arg username=$(id -un) -t " + containername +" .")
 
-	os.system("sudo docker run --privileged -it -v %s:/yocto -ti " % (cur_path) + containername)
+	cmd = "sudo docker run --privileged -it -v %s:/yocto -v /data/downloads:/downloads --security-opt seccomp=unconfined -ti %s" % (cur_path, containername)
+	print("RUNNING:", cmd)
+	os.system(cmd)
 
 def main():
 

@@ -79,6 +79,7 @@ The next table will list all the available environments.
 | nxp      | langdale             |
 | nxp      | mickledore           |
 | nxp      | scarthgap            |
+| nxp      | walnascar            |
 | st       | dunfell              |
 | st       | dunfell-5.10_icore   |
 | st       | dunfell-5.10_ugea    |
