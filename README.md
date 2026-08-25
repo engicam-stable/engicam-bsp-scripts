@@ -86,6 +86,7 @@ The next table will list all the available environments.
 | st       | kirkstone            |
 | st       | mickledore           |
 | rockchip | kirkstone            |
+| mediatek | scarthgap            |
 
 For example:
 
