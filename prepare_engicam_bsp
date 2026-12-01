@@ -38,7 +38,7 @@ def fill_dictionary():
 	docker_dic['nxp']['zeus-2.3']="ubuntu18"
 	docker_dic['st']['dunfell']="ubuntu18"
 	docker_dic['st']['dunfell-5.10_ugea']="ubuntu18"
-	docker_dic['dunfell-5.10_icore']="ubuntu18"
+	docker_dic['st']['dunfell-5.10_icore']="ubuntu18"
 	docker_dic['nxp']['gatesgarth']="ubuntu18"
 	docker_dic['nxp']['hardknott']="ubuntu20"
 	docker_dic['nxp']['honister']="ubuntu20"
