@@ -85,6 +85,8 @@ The next table will list all the available environments.
 | st       | dunfell-5.10_ugea    |
 | st       | kirkstone            |
 | st       | mickledore           |
+| st       | scarthgap            |
+| st       | wrynose              |
 | rockchip | kirkstone            |
 | mediatek | scarthgap            |
 
